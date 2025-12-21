@@ -1,3 +1,18 @@
+import os
+import joblib
+
+# Auto-train model if not present
+if not os.path.exists("yield_model.pkl"):
+    import train_model
+
+model = joblib.load("yield_model.pkl")
+
+
+
+
+
+
+
 import streamlit as st
 import joblib
 import pandas as pd
