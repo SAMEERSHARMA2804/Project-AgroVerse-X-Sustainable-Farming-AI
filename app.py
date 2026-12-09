@@ -1,25 +1,10 @@
-import os
-import joblib
-
-# Auto-train model if not present
-if not os.path.exists("models/yield_model.pkl"):
-    from train_model import train_model
-    train_model()
-
-model = joblib.load("models/yield_model.pkl")
-
-
-
-
-
-
-
 import streamlit as st
 import joblib
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 import matplotlib.pyplot as plt
+from pathlib import Path
 from sustainability import score
 
 # ---------------- PAGE CONFIG ----------------
@@ -30,7 +15,17 @@ st.set_page_config(
 )
 
 # ---------------- LOAD MODEL ----------------
-model = joblib.load("models/yield_model.pkl")
+ROOT_DIR = Path(__file__).resolve().parent
+MODEL_PATH = ROOT_DIR / "models" / "yield_model.pkl"
+
+@st.cache_resource
+def load_model():
+    if not MODEL_PATH.exists():
+        from train_model import train_model
+        train_model()
+    return joblib.load(MODEL_PATH)
+
+model = load_model()
 
 # ---------------- CUSTOM CSS + BACKGROUND ----------------
 st.markdown("""
@@ -155,7 +150,7 @@ with col2:
         st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("<div class='glass'><h2>📈 Climate Time-Series Forecast (Rainfall)</h2></div>", unsafe_allow_html=True)
 
-        months = pd.date_range("2023-01", periods=24, freq="M")
+        months = pd.date_range("2023-01", periods=24, freq="ME")
         historical_rainfall = np.random.randint(400, 900, 24)
 
         future_months = pd.date_range(months[-1], periods=7, freq="M")[1:]
