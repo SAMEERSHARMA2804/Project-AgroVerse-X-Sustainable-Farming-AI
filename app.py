@@ -3,7 +3,8 @@ import joblib
 
 # Auto-train model if not present
 if not os.path.exists("models/yield_model.pkl"):
-    import train_model
+    from train_model import train_model
+    train_model()
 
 model = joblib.load("models/yield_model.pkl")
 
