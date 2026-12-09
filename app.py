@@ -2,10 +2,10 @@ import os
 import joblib
 
 # Auto-train model if not present
-if not os.path.exists("yield_model.pkl"):
+if not os.path.exists("models/yield_model.pkl"):
     import train_model
 
-model = joblib.load("yield_model.pkl")
+model = joblib.load("models/yield_model.pkl")
 
 
 
@@ -19,7 +19,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 import matplotlib.pyplot as plt
-from utils.sustainability import score
+from sustainability import score
 
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(
