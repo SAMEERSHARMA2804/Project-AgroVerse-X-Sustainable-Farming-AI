@@ -66,3 +66,9 @@ The training script uses four input columns: rainfall, temperature, fertilizer, 
 - Replace simulated NDVI and rainfall visuals with clearly sourced real datasets.
 - Add input validation, unit conventions, and uncertainty ranges.
 - Document the dataset source, licensing, and collection methodology.
+
+## Quality checks
+
+[![Python CI](https://github.com/SAMEERSHARMA2804/Project-AgroVerse-X-Sustainable-Farming-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMEERSHARMA2804/Project-AgroVerse-X-Sustainable-Farming-AI/actions/workflows/ci.yml)
+
+Run the helper tests with `pip install -r requirements.txt pytest` followed by `pytest -q`. These tests cover the sustainability score's lower bound and monotonic behaviour; they do not validate agronomic accuracy.
